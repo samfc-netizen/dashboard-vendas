@@ -172,3 +172,122 @@ if details:
     index = [{"mes": m, "dimensao": d, "partes": (len(g)+199)//200, "grupos": len(g)} for (m,d),g in grouped.groupby(["mes","dim"])]
     Path("dados_ia/indice_analitico.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
 
+
+
+# Exportacao adicional: granularidade diaria e campanha, sem alterar os JSON legados.
+from datetime import datetime, timezone
+import shutil
+
+root = Path("dados_ia")
+frames = []
+quality = []
+aliases = {
+    "loja": ["LOJA"], "vendedor": ["VENDEDOR"], "marca": ["MARCA"],
+    "segmento": ["SEGMENTO"], "linha": ["LINHA"],
+    "produto": ["CÓD", "COD", "CÓDIGO", "CODIGO", "COD.", "COD PROD", "CODPROD", "COD PRODUTO"],
+    "descricao": ["DESCRIÇÃO", "DESCRICAO", "DESCR", "DESCRI", "PRODUTO", "DESCRIÇÃO / REFERÊNCIA", "DESCRICAO / REFERENCIA"],
+    "cliente": ["CLIENTE", "CLIENTE_NOME", "NOMECLIENTE", "RAZAOSOCIAL", "RAZAO SOCIAL"],
+}
+for path in bases:
+    raw = pd.read_excel(path, sheet_name=0, engine="openpyxl", na_filter=False)
+    raw.columns = raw.columns.astype(str).str.strip()
+    obj = raw.select_dtypes(include=["object"]).columns
+    raw[obj] = raw[obj].astype("string")
+    date = pd.to_datetime(raw["DATA"], errors="coerce", dayfirst=True)
+    value_col = next(c for c in raw.columns if canonical_key(c) == "VRTOTAL")
+    value = to_float_series(raw[value_col])
+    valid = date.notna() & value.notna()
+    d = pd.DataFrame({"data": date[valid].dt.strftime("%Y-%m-%d"), "faturamento": value[valid]})
+    missing = []
+    for dim, candidates in aliases.items():
+        col = pick_first_existing_col(raw, candidates)
+        if col is None:
+            missing.append(dim)
+            d[dim] = "SEM " + dim.upper()
+        else:
+            d[dim] = normalize_dim(raw.loc[valid, col], "SEM " + dim.upper())
+    for field, candidates in {
+        "quantidade": ["QTD"],
+        "custo": ["CUSTO TT + ST", "CUSTO TT+ST", "CUSTO TOTAL + ST", "CUSTO TOTAL+ST", "CUSTO+ST", "CUSTO ST", "CUSTO COM ST", "CUSTO COM ST (NF)"]
+    }.items():
+        col = pick_first_existing_col(raw, candidates)
+        if col is None:
+            missing.append(field)
+        d[field] = to_float_series(raw.loc[valid, col]) if col else float("nan")
+    quality.append({"arquivo": path.name, "campos_ausentes": missing,
+                    "datas_invalidas": int(date.isna().sum()), "valores_invalidos": int(value.isna().sum()),
+                    "quantidades_invalidas": int(d.quantidade.isna().sum()), "custos_invalidos": int(d.custo.isna().sum())})
+    frames.append(d)
+    del raw
+data = pd.concat(frames, ignore_index=True)
+del frames
+# Mesma descricao canonica por codigo: frequencia, com desempate pela primeira ocorrencia.
+data["_ordem"] = range(len(data))
+desc = (data.groupby(["produto", "descricao"], sort=False)
+        .agg(n=("descricao", "size"), ordem=("_ordem", "min")).reset_index()
+        .sort_values(["n", "ordem"], ascending=[False, True]).drop_duplicates("produto"))
+data["descricao"] = data.produto.map(desc.set_index("produto").descricao).fillna(data.descricao)
+data = data.drop(columns="_ordem")
+# Normaliza nomes das nove unidades; outras unidades sao mantidas para auditoria.
+names = {"ADE":"ADE","GAMA":"GAMA","LUZIANIA":"LUZIÂNIA","SOFNORTE":"SOFNORTE",
+         "CEILANDIA":"CEILÂNDIA","SIA":"SIA","UNAI":"UNAÍ","AGLINDAS":"ÁGUAS LINDAS",
+         "AGUASLINDAS":"ÁGUAS LINDAS","GUARA":"GUARÁ"}
+data["loja"] = data.loja.map(lambda x: names.get(canonical_key(x), x))
+excluded = data.loja.map(lambda x: "UNICA" in canonical_key(x))
+data = data.loc[~excluded].copy()
+def write_json(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, allow_nan=False, separators=(",", ":")), encoding="utf-8")
+
+def records(frame):
+    return json.loads(frame.to_json(orient="records", force_ascii=False, double_precision=10))
+
+def aggregate(frame, keys):
+    g = frame.groupby(keys, dropna=False, sort=False).agg(
+        faturamento=("faturamento","sum"), quantidade=("quantidade",lambda x:x.sum(min_count=1)),
+        custo=("custo",lambda x:x.sum(min_count=1)), registros=("faturamento","size"),
+        quantidades_validas=("quantidade","count"), custos_validos=("custo","count")).reset_index()
+    g["markup"] = (g.faturamento / g.custo.where(g.custo.ne(0))).where(g.custos_validos.eq(g.registros))
+    return g.sort_values("faturamento", ascending=False)
+
+index = []
+def publish(folder, frame, dimensions):
+    for dim in dimensions:
+        keys = [dim] + (["descricao"] if dim == "produto" else [])
+        g = aggregate(frame, keys)
+        target = folder / dim
+        for i in range(0,len(g),100):
+            write_json(target / f"{i//100+1:04d}.json", records(g.iloc[i:i+100]))
+        index.append({"pasta": str(target.relative_to(root)), "partes": (len(g)+99)//100, "grupos": len(g)})
+
+for folder in ("diario", "periodos", "detalhado"):
+    shutil.rmtree(root / folder, ignore_errors=True)
+dimensions = ["loja","produto","marca","cliente","vendedor","linha","segmento"]
+for day, frame in data.groupby("data", sort=True):
+    publish(root / "diario" / day, frame, dimensions)
+    # Dados cruzaveis por todas as dimensoes, agrupados sem perder somas.
+    keys = ["data","loja","produto","descricao","marca","cliente","vendedor","linha","segmento"]
+    g = aggregate(frame, keys)
+    target = root / "detalhado" / day
+    for i in range(0,len(g),100):
+        write_json(target / f"{i//100+1:04d}.json", records(g.iloc[i:i+100]))
+    index.append({"pasta": str(target.relative_to(root)), "partes": (len(g)+99)//100, "grupos": len(g)})
+bf = data.loc[data.data.between("2026-11-23","2026-11-27") & data.loja.isin(set(names.values()))]
+folder = root / "periodos" / "black_friday_2026"
+publish(folder, bf, dimensions)
+# Rankings especificos, sem excluir registros do faturamento oficial.
+products = aggregate(bf.loc[bf.produto.ne("20005")], ["produto","descricao"])
+for field in ("faturamento","quantidade"):
+    ranked = products.sort_values(field, ascending=False, na_position="last").copy()
+    total = ranked[field].sum(min_count=1)
+    ranked["participacao_pct"] = ranked[field] / total * 100 if pd.notna(total) and total != 0 else None
+    ranked["acumulado_pct"] = ranked["participacao_pct"].cumsum() if pd.notna(total) and total != 0 else None
+    write_json(folder / f"top20_produtos_{field}.json", records(ranked.head(20)))
+clients = bf.loc[~bf.cliente.map(lambda x: canonical_key(x) in {"AOCONSUMIDOR","SEMCLIENTE"})]
+write_json(folder / "top20_clientes.json", records(aggregate(clients, ["cliente"]).head(20)))
+write_json(folder / "top10_marcas.json", records(aggregate(bf, ["marca"]).head(10)))
+write_json(folder / "lojas_diario.json", records(aggregate(bf, ["data","loja"])))
+write_json(root / "indice_diario.json", {"versao":2,"gerado_em_utc":datetime.now(timezone.utc).isoformat(),
+    "data_min":data.data.min() if len(data) else None,"data_max":data.data.max() if len(data) else None,
+    "fontes":quality,"registros_excluidos_unica":int(excluded.sum()),"arquivos":index})
+print("Exportacao diaria e Black Friday concluida")
