@@ -1,0 +1,114 @@
+{
+  "faturamento_mensal": {
+    "2026-01": 1460482.82,
+    "2026-02": 1357931.42,
+    "2026-03": 1627813.98,
+    "2026-04": 1598392.98,
+    "2026-05": 1682675.53,
+    "2026-06": 1626416.06,
+    "2026-07": 2475832.13,
+    "2026-08": 1538452.8,
+    "2026-09": 1736806.08,
+    "2026-10": 1708959.75,
+    "2026-11": 2183390.15
+  },
+  "fontes_vendas": [
+    {
+      "arquivo": "BASE 1.xlsx",
+      "aba": 0,
+      "tipo": "vendas",
+      "coluna_valor": "VR.TOTAL",
+      "sha256": "02490d21d855c7003ecccc29eced64bff06c18c4b6f806cd54f1f2c5f0d7498f",
+      "registros": 89497,
+      "registros_validos": 89497,
+      "datas_invalidas": 0,
+      "valores_invalidos": 0,
+      "mensal": {
+        "2026-01": 1460482.82,
+        "2026-02": 1357931.42,
+        "2026-03": 1627813.98,
+        "2026-04": 1598392.98
+      }
+    },
+    {
+      "arquivo": "BASE 2.xlsx",
+      "aba": 0,
+      "tipo": "vendas",
+      "coluna_valor": "VR.TOTAL",
+      "sha256": "868c907d48a4350bfa080303b9296a906ac0560717bf09b8a0bf59b8d5c3bf0b",
+      "registros": 98555,
+      "registros_validos": 98555,
+      "datas_invalidas": 0,
+      "valores_invalidos": 0,
+      "mensal": {
+        "2026-05": 1682675.53,
+        "2026-06": 1626416.06,
+        "2026-07": 2475832.13,
+        "2026-08": 1538452.8
+      }
+    },
+    {
+      "arquivo": "BASE 3.xlsx",
+      "aba": 0,
+      "tipo": "vendas",
+      "coluna_valor": "VR.TOTAL",
+      "sha256": "1001bf00143439b4bdc51ea7d8be23f1321cd1a3ebef7ff379cc0e8cf7072604",
+      "registros": 69247,
+      "registros_validos": 69247,
+      "datas_invalidas": 0,
+      "valores_invalidos": 0,
+      "mensal": {
+        "2026-09": 1736806.08,
+        "2026-10": 1708959.75,
+        "2026-11": 2183390.15
+      }
+    }
+  ],
+  "movimentacoes_compras": [
+    {
+      "arquivo": "COMPRAS.xlsx",
+      "aba": "COMPRAS",
+      "tipo": "compras",
+      "coluna_valor": "TOT. DOC",
+      "sha256": "02bbeb0009cdcf8ca12521e02279d280398f7f76fa45c57f3753d32088d3f9e6",
+      "registros": 43404,
+      "registros_validos": 43404,
+      "datas_invalidas": 0,
+      "valores_invalidos": 0,
+      "mensal": {
+        "2026-01": 1027122.0,
+        "2026-02": 919565.99,
+        "2026-03": 1115613.31,
+        "2026-04": 1111774.88,
+        "2026-05": 1096124.95,
+        "2026-06": 1308929.75,
+        "2026-07": 1450942.13,
+        "2026-08": 1332328.62,
+        "2026-09": 1244664.05,
+        "2026-10": 1177341.14
+      }
+    },
+    {
+      "arquivo": "COMPRAS.xlsx",
+      "aba": "DEVOLUÇÕES",
+      "tipo": "devolucoes",
+      "coluna_valor": "TOT. DOC",
+      "sha256": "02bbeb0009cdcf8ca12521e02279d280398f7f76fa45c57f3753d32088d3f9e6",
+      "registros": 2587,
+      "registros_validos": 2587,
+      "datas_invalidas": 0,
+      "valores_invalidos": 0,
+      "mensal": {
+        "2026-01": 44617.15,
+        "2026-02": 25881.76,
+        "2026-03": 30958.23,
+        "2026-04": 38457.47,
+        "2026-06": 27659.53,
+        "2026-07": 47794.33,
+        "2026-08": 43305.22,
+        "2026-09": 38007.72,
+        "2026-10": 66905.3
+      }
+    }
+  ]
+}

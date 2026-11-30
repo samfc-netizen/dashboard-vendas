@@ -1,0 +1,398 @@
+[
+  {
+    "mes": "2026-01",
+    "dimensao": "linha",
+    "partes": 1,
+    "grupos": 83
+  },
+  {
+    "mes": "2026-01",
+    "dimensao": "loja",
+    "partes": 1,
+    "grupos": 9
+  },
+  {
+    "mes": "2026-01",
+    "dimensao": "marca",
+    "partes": 1,
+    "grupos": 63
+  },
+  {
+    "mes": "2026-01",
+    "dimensao": "produto",
+    "partes": 6,
+    "grupos": 1106
+  },
+  {
+    "mes": "2026-01",
+    "dimensao": "segmento",
+    "partes": 1,
+    "grupos": 5
+  },
+  {
+    "mes": "2026-01",
+    "dimensao": "vendedor",
+    "partes": 1,
+    "grupos": 25
+  },
+  {
+    "mes": "2026-02",
+    "dimensao": "linha",
+    "partes": 1,
+    "grupos": 88
+  },
+  {
+    "mes": "2026-02",
+    "dimensao": "loja",
+    "partes": 1,
+    "grupos": 9
+  },
+  {
+    "mes": "2026-02",
+    "dimensao": "marca",
+    "partes": 1,
+    "grupos": 61
+  },
+  {
+    "mes": "2026-02",
+    "dimensao": "produto",
+    "partes": 6,
+    "grupos": 1103
+  },
+  {
+    "mes": "2026-02",
+    "dimensao": "segmento",
+    "partes": 1,
+    "grupos": 5
+  },
+  {
+    "mes": "2026-02",
+    "dimensao": "vendedor",
+    "partes": 1,
+    "grupos": 26
+  },
+  {
+    "mes": "2026-03",
+    "dimensao": "linha",
+    "partes": 1,
+    "grupos": 83
+  },
+  {
+    "mes": "2026-03",
+    "dimensao": "loja",
+    "partes": 1,
+    "grupos": 9
+  },
+  {
+    "mes": "2026-03",
+    "dimensao": "marca",
+    "partes": 1,
+    "grupos": 68
+  },
+  {
+    "mes": "2026-03",
+    "dimensao": "produto",
+    "partes": 7,
+    "grupos": 1254
+  },
+  {
+    "mes": "2026-03",
+    "dimensao": "segmento",
+    "partes": 1,
+    "grupos": 5
+  },
+  {
+    "mes": "2026-03",
+    "dimensao": "vendedor",
+    "partes": 1,
+    "grupos": 28
+  },
+  {
+    "mes": "2026-04",
+    "dimensao": "linha",
+    "partes": 1,
+    "grupos": 86
+  },
+  {
+    "mes": "2026-04",
+    "dimensao": "loja",
+    "partes": 1,
+    "grupos": 9
+  },
+  {
+    "mes": "2026-04",
+    "dimensao": "marca",
+    "partes": 1,
+    "grupos": 69
+  },
+  {
+    "mes": "2026-04",
+    "dimensao": "produto",
+    "partes": 7,
+    "grupos": 1253
+  },
+  {
+    "mes": "2026-04",
+    "dimensao": "segmento",
+    "partes": 1,
+    "grupos": 5
+  },
+  {
+    "mes": "2026-04",
+    "dimensao": "vendedor",
+    "partes": 1,
+    "grupos": 29
+  },
+  {
+    "mes": "2026-05",
+    "dimensao": "linha",
+    "partes": 1,
+    "grupos": 88
+  },
+  {
+    "mes": "2026-05",
+    "dimensao": "loja",
+    "partes": 1,
+    "grupos": 9
+  },
+  {
+    "mes": "2026-05",
+    "dimensao": "marca",
+    "partes": 1,
+    "grupos": 71
+  },
+  {
+    "mes": "2026-05",
+    "dimensao": "produto",
+    "partes": 7,
+    "grupos": 1262
+  },
+  {
+    "mes": "2026-05",
+    "dimensao": "segmento",
+    "partes": 1,
+    "grupos": 6
+  },
+  {
+    "mes": "2026-05",
+    "dimensao": "vendedor",
+    "partes": 1,
+    "grupos": 28
+  },
+  {
+    "mes": "2026-06",
+    "dimensao": "linha",
+    "partes": 1,
+    "grupos": 89
+  },
+  {
+    "mes": "2026-06",
+    "dimensao": "loja",
+    "partes": 1,
+    "grupos": 9
+  },
+  {
+    "mes": "2026-06",
+    "dimensao": "marca",
+    "partes": 1,
+    "grupos": 74
+  },
+  {
+    "mes": "2026-06",
+    "dimensao": "produto",
+    "partes": 7,
+    "grupos": 1289
+  },
+  {
+    "mes": "2026-06",
+    "dimensao": "segmento",
+    "partes": 1,
+    "grupos": 6
+  },
+  {
+    "mes": "2026-06",
+    "dimensao": "vendedor",
+    "partes": 1,
+    "grupos": 28
+  },
+  {
+    "mes": "2026-07",
+    "dimensao": "linha",
+    "partes": 1,
+    "grupos": 91
+  },
+  {
+    "mes": "2026-07",
+    "dimensao": "loja",
+    "partes": 1,
+    "grupos": 9
+  },
+  {
+    "mes": "2026-07",
+    "dimensao": "marca",
+    "partes": 1,
+    "grupos": 70
+  },
+  {
+    "mes": "2026-07",
+    "dimensao": "produto",
+    "partes": 7,
+    "grupos": 1370
+  },
+  {
+    "mes": "2026-07",
+    "dimensao": "segmento",
+    "partes": 1,
+    "grupos": 6
+  },
+  {
+    "mes": "2026-07",
+    "dimensao": "vendedor",
+    "partes": 1,
+    "grupos": 25
+  },
+  {
+    "mes": "2026-08",
+    "dimensao": "linha",
+    "partes": 1,
+    "grupos": 87
+  },
+  {
+    "mes": "2026-08",
+    "dimensao": "loja",
+    "partes": 1,
+    "grupos": 9
+  },
+  {
+    "mes": "2026-08",
+    "dimensao": "marca",
+    "partes": 1,
+    "grupos": 71
+  },
+  {
+    "mes": "2026-08",
+    "dimensao": "produto",
+    "partes": 7,
+    "grupos": 1240
+  },
+  {
+    "mes": "2026-08",
+    "dimensao": "segmento",
+    "partes": 1,
+    "grupos": 5
+  },
+  {
+    "mes": "2026-08",
+    "dimensao": "vendedor",
+    "partes": 1,
+    "grupos": 26
+  },
+  {
+    "mes": "2026-09",
+    "dimensao": "linha",
+    "partes": 1,
+    "grupos": 88
+  },
+  {
+    "mes": "2026-09",
+    "dimensao": "loja",
+    "partes": 1,
+    "grupos": 9
+  },
+  {
+    "mes": "2026-09",
+    "dimensao": "marca",
+    "partes": 1,
+    "grupos": 72
+  },
+  {
+    "mes": "2026-09",
+    "dimensao": "produto",
+    "partes": 7,
+    "grupos": 1302
+  },
+  {
+    "mes": "2026-09",
+    "dimensao": "segmento",
+    "partes": 1,
+    "grupos": 5
+  },
+  {
+    "mes": "2026-09",
+    "dimensao": "vendedor",
+    "partes": 1,
+    "grupos": 26
+  },
+  {
+    "mes": "2026-10",
+    "dimensao": "linha",
+    "partes": 1,
+    "grupos": 88
+  },
+  {
+    "mes": "2026-10",
+    "dimensao": "loja",
+    "partes": 1,
+    "grupos": 9
+  },
+  {
+    "mes": "2026-10",
+    "dimensao": "marca",
+    "partes": 1,
+    "grupos": 72
+  },
+  {
+    "mes": "2026-10",
+    "dimensao": "produto",
+    "partes": 7,
+    "grupos": 1267
+  },
+  {
+    "mes": "2026-10",
+    "dimensao": "segmento",
+    "partes": 1,
+    "grupos": 6
+  },
+  {
+    "mes": "2026-10",
+    "dimensao": "vendedor",
+    "partes": 1,
+    "grupos": 27
+  },
+  {
+    "mes": "2026-11",
+    "dimensao": "linha",
+    "partes": 1,
+    "grupos": 87
+  },
+  {
+    "mes": "2026-11",
+    "dimensao": "loja",
+    "partes": 1,
+    "grupos": 9
+  },
+  {
+    "mes": "2026-11",
+    "dimensao": "marca",
+    "partes": 1,
+    "grupos": 75
+  },
+  {
+    "mes": "2026-11",
+    "dimensao": "produto",
+    "partes": 7,
+    "grupos": 1309
+  },
+  {
+    "mes": "2026-11",
+    "dimensao": "segmento",
+    "partes": 1,
+    "grupos": 6
+  },
+  {
+    "mes": "2026-11",
+    "dimensao": "vendedor",
+    "partes": 1,
+    "grupos": 27
+  }
+]
