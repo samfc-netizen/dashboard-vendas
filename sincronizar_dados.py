@@ -93,6 +93,18 @@ def canonical_key(text: str) -> str:
 
 
 
+def pick_first_existing_col(df, candidates):
+    keys = [canonical_key(x) for x in candidates]
+    for col in df.columns:
+        if canonical_key(col) in keys:
+            return col
+    for col in df.columns:
+        if any(k and k in canonical_key(col) for k in keys):
+            return col
+    return None
+
+details = []
+
 def summarize(path, sheet, kind):
     df = pd.read_excel(path, sheet_name=sheet, engine="openpyxl", na_filter=False)
     df.columns = df.columns.astype(str).str.strip()
@@ -110,6 +122,18 @@ def summarize(path, sheet, kind):
     values = to_float_series(df[value_col])
     valid = dates.notna() & values.notna()
     monthly = pd.DataFrame({"mes": dates[valid].dt.strftime("%Y-%m"), "valor": values[valid]}).groupby("mes")["valor"].sum()
+    if kind == "vendas":
+        cost_col = pick_first_existing_col(df, ["CUSTO TT + ST", "CUSTO TT+ST", "CUSTOTT+ST", "CUSTO TOTAL + ST", "CUSTO TOTAL+ST", "CUSTO+ST", "CUSTO + ST", "CUSTO_ST", "CUSTO ST", "CUSTO COM ST", "CUSTO COM ST (NF)"])
+        cost = to_float_series(df[cost_col]).astype("float32") if cost_col else pd.Series(float("nan"), index=df.index)
+        dims = {"loja": ["LOJA"], "vendedor": ["VENDEDOR"], "marca": ["MARCA"], "segmento": ["SEGMENTO"], "linha": ["LINHA"], "produto": ["CÓD", "COD", "CÓDIGO", "CODIGO", "COD.", "COD PROD", "CODPROD", "COD PRODUTO"]}
+        for dim, candidates in dims.items():
+            col = pick_first_existing_col(df, candidates)
+            if col is None:
+                continue
+            tmp = pd.DataFrame({"mes": dates[valid].dt.strftime("%Y-%m"), "chave": normalize_dim(df.loc[valid,col], "SEM "+dim.upper()), "fat": values[valid], "custo": cost[valid]})
+            g = tmp.groupby(["mes","chave"], as_index=False).agg(fat=("fat","sum"), custo=("custo","sum"), n=("fat","size"))
+            g["dim"] = dim
+            details.append(g)
     return {"arquivo": path.name, "aba": sheet, "tipo": kind, "coluna_valor": value_col, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "registros": len(df), "registros_validos": int(valid.sum()), "datas_invalidas": int(dates.isna().sum()), "valores_invalidos": int(values.isna().sum()), "mensal": {str(k): float(v) for k,v in monthly.items()}}
 
 bases = sorted(p for p in Path(".").glob("*.xlsx") if re.fullmatch(r"BASE\s*\d+(?:\s*-\s*\d+)?", p.stem.strip(), re.I))
@@ -132,3 +156,19 @@ for item in sales:
 report = {"faturamento_mensal": dict(sorted(total.items())), "fontes_vendas": sales, "movimentacoes_compras": mov}
 Path("dados_ia/resumo_mensal.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
 print("Resumo mensal gerado")
+if details:
+    import shutil
+    shutil.rmtree("dados_ia/analitico", ignore_errors=True)
+    grouped = pd.concat(details, ignore_index=True).groupby(["mes","dim","chave"], as_index=False)[["fat","custo","n"]].sum()
+    for (month, dim), group in grouped.groupby(["mes","dim"]):
+        folder = Path("dados_ia/analitico") / month / dim
+        folder.mkdir(parents=True, exist_ok=True)
+        group = group.sort_values("fat", ascending=False)
+        for i in range(0, len(group), 200):
+            rows = []
+            for row in group.iloc[i:i+200].itertuples(index=False):
+                rows.append({"chave": row.chave, "faturamento": round(float(row.fat),2), "markup": round(float(row.fat/row.custo),6) if row.custo else None, "registros": int(row.n)})
+            (folder / f"{i//200+1:04d}.json").write_text(json.dumps(rows, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+    index = [{"mes": m, "dimensao": d, "partes": (len(g)+199)//200, "grupos": len(g)} for (m,d),g in grouped.groupby(["mes","dim"])]
+    Path("dados_ia/indice_analitico.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
+
