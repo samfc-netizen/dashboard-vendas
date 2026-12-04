@@ -394,5 +394,41 @@
     "dimensao": "vendedor",
     "partes": 1,
     "grupos": 27
+  },
+  {
+    "mes": "2026-12",
+    "dimensao": "linha",
+    "partes": 1,
+    "grupos": 73
+  },
+  {
+    "mes": "2026-12",
+    "dimensao": "loja",
+    "partes": 1,
+    "grupos": 9
+  },
+  {
+    "mes": "2026-12",
+    "dimensao": "marca",
+    "partes": 1,
+    "grupos": 49
+  },
+  {
+    "mes": "2026-12",
+    "dimensao": "produto",
+    "partes": 4,
+    "grupos": 650
+  },
+  {
+    "mes": "2026-12",
+    "dimensao": "segmento",
+    "partes": 1,
+    "grupos": 6
+  },
+  {
+    "mes": "2026-12",
+    "dimensao": "vendedor",
+    "partes": 1,
+    "grupos": 20
   }
 ]

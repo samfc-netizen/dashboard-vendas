@@ -10,7 +10,8 @@
     "2026-08": 1538452.8,
     "2026-09": 1736806.08,
     "2026-10": 1708959.75,
-    "2026-11": 2228809.04
+    "2026-11": 2228809.04,
+    "2026-12": 250015.51
   },
   "fontes_vendas": [
     {
@@ -52,15 +53,16 @@
       "aba": 0,
       "tipo": "vendas",
       "coluna_valor": "VR.TOTAL",
-      "sha256": "be3ce60eb4bba49281439ea5df2500fc04bf5f50ad8da3c06f215612a16d2d5d",
-      "registros": 70024,
-      "registros_validos": 70024,
+      "sha256": "c201feb4e4d0457d40e45b0723a678e4ebe5aca3a09d78e973aec9874cc02e9d",
+      "registros": 73559,
+      "registros_validos": 73559,
       "datas_invalidas": 0,
       "valores_invalidos": 0,
       "mensal": {
         "2026-09": 1736806.08,
         "2026-10": 1708959.75,
-        "2026-11": 2228809.04
+        "2026-11": 2228809.04,
+        "2026-12": 250015.51
       }
     }
   ],
