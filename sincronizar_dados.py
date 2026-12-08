@@ -291,3 +291,27 @@ write_json(root / "indice_diario.json", {"versao":2,"gerado_em_utc":datetime.now
     "data_min":data.data.min() if len(data) else None,"data_max":data.data.max() if len(data) else None,
     "fontes":quality,"registros_excluidos_unica":int(excluded.sum()),"arquivos":index})
 print("Exportacao diaria e Black Friday concluida")
+
+
+# Indice anual por cliente, particionado por hash do nome normalizado.
+target = root / "clientes_ano"
+shutil.rmtree(target, ignore_errors=True)
+client_data = data.copy()
+client_data["cliente_chave"] = client_data.cliente.map(canonical_key)
+client_data["ano"] = client_data.data.str[:4]
+for (year, key), frame in client_data.groupby(["ano", "cliente_chave"]):
+    if not key:
+        continue
+    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
+    g = aggregate(frame, ["cliente", "loja", "produto", "descricao", "marca", "linha", "segmento"])
+    write_json(target / year / digest[:2] / (digest + ".json"), records(g))
+# Indice de nomes para localizar razoes sociais por substring.
+for year, frame in client_data.groupby("ano"):
+    names_index = frame[["cliente_chave", "cliente"]].drop_duplicates().sort_values("cliente_chave")
+    for prefix, group in names_index.groupby(names_index.cliente_chave.str[:2]):
+        if prefix:
+            write_json(target / year / "indice" / (prefix + ".json"), records(group))
+# Consulta de validacao solicitada: LINOX / PRIMER AUTOMOTIVO.
+linox = client_data.loc[client_data.cliente_chave.str.contains("LINOX", regex=False) & client_data.ano.eq("2026") & client_data.linha.map(canonical_key).eq("PRIMERAUTOMOTIVO")]
+write_json(root / "validacao" / "linox_primer_2026.json", records(aggregate(linox, ["cliente", "loja", "produto", "descricao", "marca", "linha"])))
+print("Indice anual por cliente concluido")
