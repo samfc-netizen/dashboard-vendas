@@ -399,7 +399,7 @@
     "mes": "2026-12",
     "dimensao": "linha",
     "partes": 1,
-    "grupos": 85
+    "grupos": 87
   },
   {
     "mes": "2026-12",
@@ -411,24 +411,24 @@
     "mes": "2026-12",
     "dimensao": "marca",
     "partes": 1,
-    "grupos": 61
+    "grupos": 74
   },
   {
     "mes": "2026-12",
     "dimensao": "produto",
-    "partes": 5,
-    "grupos": 996
+    "partes": 7,
+    "grupos": 1289
   },
   {
     "mes": "2026-12",
     "dimensao": "segmento",
     "partes": 1,
-    "grupos": 6
+    "grupos": 7
   },
   {
     "mes": "2026-12",
     "dimensao": "vendedor",
     "partes": 1,
-    "grupos": 24
+    "grupos": 27
   }
 ]
